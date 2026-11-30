@@ -3,10 +3,9 @@ from pathlib import Path
 import json
 
 APP_NAME = "NEXT PLAY"
-APP_VERSION = "0.2.1"
+APP_VERSION = "0.3.0"
 TAGLINE = "Every game. Every great moment. One intelligent clipping studio."
 
-# Resolve base relative to this package so it works when installed or run from source
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 DATA_DIR = BASE_DIR / "data"
 DB_PATH = DATA_DIR / "nextplay.db"
