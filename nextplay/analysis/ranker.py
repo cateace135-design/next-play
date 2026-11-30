@@ -19,18 +19,13 @@ def merge_and_rank(
     max_results: int = 20,
     overlap_threshold: float = 0.55,
 ) -> List[Candidate]:
-    """
-    Sort by entertainment_score × confidence, then drop overlapping lower-scored items.
-    """
     if not candidates:
         return []
-
     ranked = sorted(
         candidates,
         key=lambda c: (c.entertainment_score * c.confidence, c.entertainment_score),
         reverse=True,
     )
-
     selected: List[Candidate] = []
     for cand in ranked:
         if any(_overlap_ratio(cand, s) >= overlap_threshold for s in selected):
