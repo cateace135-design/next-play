@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 
 APP_NAME = "NEXT PLAY"
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.2.1"
 TAGLINE = "Every game. Every great moment. One intelligent clipping studio."
 
 # Resolve base relative to this package so it works when installed or run from source
