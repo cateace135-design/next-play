@@ -35,12 +35,16 @@ class AnalysisPipeline:
         hop_seconds: float = 12.0,
         min_score: float = 4.5,
         max_candidates: int = 25,
+        use_speech: bool = False,
+        whisper_model: str = "tiny",
         progress_callback: Optional[Callable[[float, str], None]] = None,
     ):
         self.chunk_seconds = chunk_seconds
         self.hop_seconds = hop_seconds
         self.min_score = min_score
         self.max_candidates = max_candidates
+        self.use_speech = use_speech
+        self.whisper_model = whisper_model
         self.progress_callback = progress_callback
         self._cancelled = False
 
@@ -93,7 +97,14 @@ class AnalysisPipeline:
             )
 
             try:
-                cands = detect_in_chunk(path, t, chunk_end, min_score=self.min_score)
+                cands = detect_in_chunk(
+                    path,
+                    t,
+                    chunk_end,
+                    min_score=self.min_score,
+                    use_speech=self.use_speech,
+                    whisper_model=self.whisper_model,
+                )
                 all_cands.extend(cands)
             except Exception as e:
                 result.errors.append(f"chunk {t:.1f}-{chunk_end:.1f}: {e}")
