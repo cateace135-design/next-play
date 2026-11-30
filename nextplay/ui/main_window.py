@@ -1,4 +1,4 @@
-"""Main application window — Phase 1 foundation + Phase 2/3 navigation."""
+"""Main application window — Phases 1–4."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -21,9 +21,10 @@ from ..analysis.speech_analyzer import get_whisper_status
 from .workers import ExportWorker, AnalysisWorker
 from .analysis_page import AnalysisPageMixin
 from .creative_page import CreativePageMixin
+from .shortform_page import ShortFormPageMixin
 
 
-class MainWindow(AnalysisPageMixin, CreativePageMixin, QMainWindow):
+class MainWindow(AnalysisPageMixin, CreativePageMixin, ShortFormPageMixin, QMainWindow):
     def __init__(self) -> None:
         super().__init__()
         self.setWindowTitle(f"{APP_NAME} — {TAGLINE}")
@@ -54,6 +55,7 @@ class MainWindow(AnalysisPageMixin, CreativePageMixin, QMainWindow):
             "Video Import",
             "AI Analysis",
             "Creative Director",
+            "Short-form Studio",
             "Clip Editor",
             "Project Manager",
             "Settings",
@@ -70,6 +72,7 @@ class MainWindow(AnalysisPageMixin, CreativePageMixin, QMainWindow):
         self._build_import()
         self._build_analysis()
         self._build_creative()
+        self._build_shortform()
         self._build_editor()
         self._build_projects()
         self._build_settings()
@@ -77,7 +80,7 @@ class MainWindow(AnalysisPageMixin, CreativePageMixin, QMainWindow):
 
         self.status = QStatusBar()
         self.setStatusBar(self.status)
-        self.status.showMessage(f"{APP_NAME} v{APP_VERSION} — Phase 3 creative ready")
+        self.status.showMessage(f"{APP_NAME} v{APP_VERSION} — Phase 4 short-form ready")
 
         self.nav.setCurrentRow(0)
         self._refresh_projects()
@@ -96,11 +99,11 @@ class MainWindow(AnalysisPageMixin, CreativePageMixin, QMainWindow):
         sub.setObjectName("subtitle")
         v.addWidget(sub)
         info = QLabel(
-            "Phase 1–3 ready\n"
+            "Phase 1–4 ready\n"
             "• Import, probe, trim, export\n"
             "• AI highlight analysis\n"
             "• Creative Director story packages\n"
-            "• Local Whisper speech evidence (optional)"
+            "• 9:16 Shorts / TikTok / Reels export"
         )
         info.setStyleSheet("color: #94a3b8; margin-top: 16px;")
         v.addWidget(info)
@@ -179,7 +182,7 @@ class MainWindow(AnalysisPageMixin, CreativePageMixin, QMainWindow):
             self.import_meta.setPlainText(text)
             self.status.showMessage(f"Probed: {Path(path).name}")
             self._load_into_editor(path, meta)
-            self.nav.setCurrentRow(4)
+            self.nav.setCurrentRow(5)
         except FFmpegError as e:
             QMessageBox.critical(self, "Probe failed", str(e))
 
@@ -417,5 +420,5 @@ class MainWindow(AnalysisPageMixin, CreativePageMixin, QMainWindow):
         else:
             lines.append("Whisper: not installed (optional — pip install faster-whisper)")
         lines.append("")
-        lines.append("Phase 3 status: Analysis + Creative Director wired")
+        lines.append("Phase 4 status: Short-form 9:16 export ready")
         self.diag_text.setPlainText("\n".join(lines))
